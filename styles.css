@@ -102,7 +102,7 @@ p { margin: 0 0 1rem; }
 /* LIGHT, MINIMAL PALETTE: switches look best on white */
 :root { --bg: #f7f6f3; --alt: #efeee9; --fg: #1c1b19; --mut: #6f6b63; --a: #8a6d3b; --line: rgba(28, 27, 25, 0.12); color-scheme: light; }
 body { background: var(--bg); color: var(--fg); }
-.site-header { background: rgba(247, 246, 243, 0.92); border-bottom-color: var(--line); }
+.site-header { background: #f7f6f3; backdrop-filter: none; border-bottom-color: var(--line); }
 .site-header nav.sites a, .side a { color: var(--fg); }
 .side a:hover { color: var(--a); }
 .btn { color: var(--fg); border-color: var(--a); }
@@ -133,3 +133,10 @@ body { background: var(--bg); color: var(--fg); }
 .finale .story-text, .story-text { color: var(--mut); }
 .finishes span { color: var(--fg); }
 .finishes span::before { border-color: rgba(0, 0, 0, 0.12); }
+
+/* Performance: lighter effects so the scroll stays smooth */
+.door { box-shadow: none; will-change: transform; }
+.plate { box-shadow: 0 10px 24px rgba(60, 50, 35, 0.12); }
+.rotary, .keypad span { box-shadow: 0 4px 10px rgba(60, 50, 35, 0.12); }
+.story .stage, .story .room { backface-visibility: hidden; }
+.w3::before { display: none; }

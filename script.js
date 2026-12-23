@@ -35,7 +35,7 @@ function initStory() {
 
   // Smooth, draggy scrolling when Lenis is available
   if (typeof Lenis !== 'undefined') {
-    const lenis = new Lenis({ lerp: 0.07, smoothWheel: true });
+    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -44,7 +44,7 @@ function initStory() {
   // One scrubbed timeline drives the whole story:
   // door opens -> camera enters the foyer -> toggle flips -> pans to keypad -> dimmer turns -> finale
   const tl = gsap.timeline({
-    scrollTrigger: { trigger: '.story', start: 'top top', end: 'bottom bottom', scrub: 1 }
+    scrollTrigger: { trigger: '.story', start: 'top top', end: 'bottom bottom', scrub: true }
   });
   tl.to('.intro', { opacity: 0, duration: 0.8 }, 0)
     .to('.cue', { opacity: 0, duration: 0.4 }, 0)
