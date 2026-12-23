@@ -61,3 +61,40 @@ p { margin: 0 0 1rem; }
   .side a { border-left: 0; border-bottom: 2px solid transparent; padding: 0.3rem 0.4rem; }
   .side a:hover { border-bottom-color: var(--a); }
 }
+
+/* SCROLL STORY: door, foyer, switch stops, finale (placeholder art drawn in code) */
+.story { position: relative; height: 400vh; background: #070706; }
+.stage { position: sticky; top: 0; height: 100vh; overflow: hidden; perspective: 1600px; }
+.room { position: absolute; top: 0; left: 0; height: 100%; width: 400%; display: flex; will-change: transform; }
+.wall { position: relative; width: 25%; height: 100%; overflow: hidden; }
+.w1 { background: radial-gradient(ellipse at 50% 42%, #3a2a18 0%, #14100b 60%, #070605 100%); }
+.w2 { background: radial-gradient(ellipse at 50% 42%, #1f2a33 0%, #0e1216 60%, #070809 100%); }
+.w3 { background: linear-gradient(160deg, #2a2a28 0%, #151514 45%, #0b0b0a 100%); }
+.w3::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 38px); }
+.w4 { background: #0c0c0b; }
+.foyer-glow { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(255, 180, 100, 0.22), transparent 60%); opacity: 0; }
+.fixture { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); text-align: center; }
+.plate { width: clamp(130px, 14vw, 190px); height: clamp(190px, 22vw, 260px); margin: 0 auto; border-radius: 10px; background: linear-gradient(145deg, #2c2a26, #151412); border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6); display: flex; align-items: center; justify-content: center; }
+.label { margin: 1.1rem 0 0; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mut); white-space: nowrap; }
+.toggle { position: relative; width: 36%; height: 58%; border-radius: 999px; background: #0d0c0b; border: 1px solid #3a3530; }
+.toggle .knob { position: absolute; left: 10%; top: 6%; width: 80%; height: 42%; border-radius: 999px; background: linear-gradient(180deg, #e7c58c, #9c7440); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); }
+.keypad { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 18px; align-content: center; }
+.keypad span { width: 100%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #3b3833, #161513 70%); box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.08), 0 4px 10px rgba(0, 0, 0, 0.5); }
+.rotary { width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4a4540, #1a1815 70%); display: grid; place-items: center; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6); }
+.knob-rotary { width: 92%; height: 92%; border-radius: 50%; background: repeating-conic-gradient(from 0deg, #2b2824 0 6deg, #3d3934 6deg 12deg); position: relative; }
+.knob-rotary::after { content: ""; position: absolute; left: 50%; top: 6%; width: 3px; height: 26%; margin-left: -1.5px; background: #c9a062; border-radius: 2px; }
+.door { position: absolute; top: 0; left: 36vw; width: 28vw; height: 100%; transform-origin: left center; background: repeating-linear-gradient(90deg, #3b2a1b 0 22px, #2d2015 22px 26px); box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.6); border-left: 2px solid #1a120b; z-index: 2; }
+.handle { position: absolute; right: 12%; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #c9a062; box-shadow: 0 0 10px rgba(201, 160, 98, 0.5); }
+.intro { position: absolute; left: 0; right: 0; top: 40%; transform: translateY(-50%); text-align: center; z-index: 3; padding: 0 6vw; pointer-events: none; }
+.intro h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); max-width: 16ch; margin: 0.4rem auto 0; }
+.cue { position: absolute; bottom: 6vh; left: 0; right: 0; margin: 0; text-align: center; z-index: 3; font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--a); }
+.finale { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 0 6vw; gap: 0.4rem; }
+.finale h2 { margin: 0 0 0.6rem; }
+.finishes { display: flex; flex-wrap: wrap; gap: 0.9rem 1.4rem; justify-content: center; margin: 0.6rem 0 1rem; }
+.finishes span { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; letter-spacing: 0.06em; color: var(--fg); }
+.finishes span::before { content: ""; width: 22px; height: 22px; border-radius: 50%; background: var(--c); border: 1px solid var(--line); }
+.finale .story-text { margin: 0 auto 1rem; max-width: 46ch; color: var(--mut); }
+@media (max-width: 860px) {
+  .door { left: 30vw; width: 40vw; }
+  .label { font-size: 0.56rem; }
+}
