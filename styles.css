@@ -1,0 +1,11 @@
+:root { --bg: #0c0c0b; --fg: #f4f1ea; --mut: #999489; --a: #d4a359; --line: rgba(244, 241, 234, 0.12); color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg); font: 300 1rem/1.7 'Plus Jakarta Sans', -apple-system, sans-serif; display: flex; flex-direction: column; }
+.placeholder { flex: 1; display: grid; place-content: center; text-align: center; padding: 8vh 6vw; gap: 0.6rem; }
+.eyebrow { margin: 0; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--a); }
+h1 { font: 400 clamp(2.4rem, 5vw, 4rem)/1.08 'Cormorant Garamond', Georgia, serif; margin: 0.4rem 0; }
+.lede { color: var(--fg); opacity: 0.85; margin: 0; }
+.muted { color: var(--mut); font-size: 0.92rem; margin: 0.4rem 0 1.2rem; }
+a { color: var(--a); }
+.btn { display: inline-block; padding: 0.75rem 1.3rem; border: 1px solid var(--a); color: var(--fg); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.foot { padding: 2rem 6vw; border-top: 1px solid var(--line); color: var(--mut); font-size: 0.85rem; text-align: center; }
