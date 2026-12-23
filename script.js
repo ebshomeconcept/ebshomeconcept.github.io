@@ -19,9 +19,6 @@ async function boot() {
   if (typeof gsap !== 'undefined' && typeof ScrollTrigger === 'undefined') await tryLoad(
     'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js',
     'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js');
-  if (typeof Lenis === 'undefined' && !reduce) await tryLoad(
-    'https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js',
-    'https://unpkg.com/lenis@1.1.18/dist/lenis.min.js');
   initStory();
 }
 
@@ -33,13 +30,7 @@ function initStory() {
   }
   gsap.registerPlugin(ScrollTrigger);
 
-  // Smooth, draggy scrolling when Lenis is available
-  if (typeof Lenis !== 'undefined') {
-    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(t => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
-  }
+  // Native browser scrolling is used here: it stays responsive on laptops and trackpads
 
   // One scrubbed timeline drives the whole story:
   // door opens -> camera enters the foyer -> toggle flips -> pans to keypad -> dimmer turns -> finale
