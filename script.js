@@ -61,22 +61,22 @@ function initMaster() {
   tl.to('.intro', { opacity: 0, duration: 0.8 }, 0.4)
     .to('.cue', { opacity: 0, duration: 0.4 }, 0.6)
     .to('.lever', { rotation: -22, duration: 1, ease: 'power2.inOut' }, 1.0)
-    .to('.door', { rotateY: -80, duration: 2.4, ease: 'power2.inOut' }, 1.2)
+    .to('.door', { rotateY: -80, transformPerspective: 1600, duration: 2.4, ease: 'power2.inOut' }, 1.2)
     .to('.door', { opacity: 0, duration: 0.6 }, 3.2)
-    .fromTo('.room', { scale: 1.35 }, { scale: 1, duration: 3.2, ease: 'power1.out' }, 1.0)
+    .fromTo('.wall', { scale: 1.35 }, { scale: 1, duration: 3.2, ease: 'power1.out' }, 1.0)
     .to('.foyer-glow', { opacity: 1, duration: 1.2 }, 3.0)
     // Stop 1: toggle flips up with a detent, glow stays
     .to('.toggle .knob', { top: '52%', duration: 0.8, ease: 'power2.inOut' }, 4.4)
     // Stop 2: pan to keypad, scenes light up one by one
-    .to('.room', { xPercent: -25, duration: 1.8, ease: 'power1.inOut' }, 5.4)
+    .to('.wall', { xPercent: -100, duration: 1.8, ease: 'power1.inOut' }, 5.4)
     .to('.kbtn', { opacity: 1, stagger: 0.35, duration: 0.4 }, 7.0)
     // Stop 3: pan to dimmer, dial turns 0 to 240 degrees, halo brightens 10% to 100%
-    .to('.room', { xPercent: -50, duration: 1.8, ease: 'power1.inOut' }, 8.6)
+    .to('.wall', { xPercent: -200, duration: 1.8, ease: 'power1.inOut' }, 8.6)
     .to('.knob-rotary', { rotation: 240, duration: 1.8, ease: 'power1.inOut' }, 10.4)
     .to('.halo', { opacity: 1, duration: 1.8, ease: 'power1.inOut' }, 10.4)
     // Beat 4: pan to finale and pull back
-    .to('.room', { xPercent: -75, duration: 1.8, ease: 'power1.inOut' }, 12.2)
-    .to('.room', { scale: 0.92, duration: 1.6, ease: 'power1.inOut' }, 14.0);
+    .to('.wall', { xPercent: -300, duration: 1.8, ease: 'power1.inOut' }, 12.2)
+    .to('.wall', { scale: 0.92, duration: 1.6, ease: 'power1.inOut' }, 14.0);
 }
 
 boot();
