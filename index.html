@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <header class="site-header">
@@ -104,20 +104,49 @@
     <p class="muted">A sister company of <a href="https://nichielectric.github.io/">Nichi Electric</a>, Sri Hartamas, Kuala Lumpur.</p>
   </section>
 
-  <section id="contact" class="band">
-    <p class="tag">Contact</p>
-    <h2>Talk to us about your space</h2>
-    <p class="contact-line"><a href="tel:+60162069914">+60 16-206 9914</a></p>
-    <p class="contact-line"><a href="mailto:ebshome@yahoo.com">ebshome@yahoo.com</a></p>
-    <div class="btn-row">
-      <a class="btn solid" href="https://wa.me/60162069914?text=Hi%20EBS%20Home%20Concept%2C%20I%27d%20like%20to%20ask%20about%20your%20switches." target="_blank" rel="noopener">WhatsApp us</a>
+  <section id="contact" class="band contact">
+    <div class="contact-layout">
+      <div class="contact-visual">
+        <p class="tag">Contact</p>
+        <h2>Talk to us about your space</h2>
+        <p class="contact-line"><a href="tel:+60162069914">+60 16-206 9914</a></p>
+        <p class="contact-line"><a href="mailto:ebshome@yahoo.com">ebshome@yahoo.com</a></p>
+        <p class="muted">Block D-0-4, Plaza Damas, No. 60 Jalan Sri Hartamas 1, Sri Hartamas, Kuala Lumpur</p>
+        <div class="map-wrap">
+          <iframe class="map" title="EBS Home Concept showroom location map" src="https://www.google.com/maps?q=EBS+Home+Concept+Plaza+Damas+Sri+Hartamas&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="btn-row">
+          <a class="btn solid" href="https://wa.me/60162069914?text=Hi%20EBS%20Home%20Concept%2C%20I%27d%20like%20to%20ask%20about%20your%20switches." target="_blank" rel="noopener">WhatsApp us</a>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=EBS+Home+Concept+Plaza+Damas+Sri+Hartamas" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+
+      <form id="f" action="https://formspree.io/f/mwlkpana" method="POST">
+        <input type="hidden" name="_subject" value="EBS Home Concept enquiry">
+        <label>Name<input name="name" required placeholder="Your name"></label>
+        <div class="two-input">
+          <label>Email<input name="email" type="email" required placeholder="you@company.com"></label>
+          <label>Phone<input name="phone" type="tel" placeholder="+60"></label>
+        </div>
+        <label>I am a
+          <select name="role">
+            <option>Homeowner</option>
+            <option>Interior Designer / Architect</option>
+            <option>M&amp;E Contractor</option>
+            <option>Commercial / F&amp;B Owner</option>
+          </select>
+        </label>
+        <label>Message<textarea name="message" rows="4" required placeholder="Tell us about your space..."></textarea></label>
+        <div class="btn-row">
+          <button class="btn solid" type="submit">Send enquiry</button>
+        </div>
+      </form>
     </div>
-    <p class="muted" style="margin-top:1.4rem">Block D-0-4, Plaza Damas, No. 60 Jalan Sri Hartamas 1, Sri Hartamas, Kuala Lumpur</p>
   </section>
 
   <footer class="foot">
     <p>&copy; EBS Home Concept Sdn Bhd. Sister company of <a href="https://nichielectric.github.io/">Nichi Electric</a>.</p>
   </footer>
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
