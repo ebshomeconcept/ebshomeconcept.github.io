@@ -48,8 +48,9 @@ function initStory() {
   });
   tl.to('.intro', { opacity: 0, duration: 0.8 }, 0)
     .to('.cue', { opacity: 0, duration: 0.4 }, 0)
-    .to('.door', { rotateY: -78, duration: 2, ease: 'power2.inOut' }, 0.4)
-    .to('.door', { opacity: 0, duration: 0.6 }, 2.2)
+    .fromTo('.room', { scale: 1.35 }, { scale: 1, duration: 3.6, ease: 'power1.out' }, 0.4)
+    .to('.door', { rotateY: -80, duration: 2.6, ease: 'power2.inOut' }, 0.4)
+    .to('.door', { opacity: 0, duration: 0.6 }, 3.0)
     .to('.foyer-glow', { opacity: 1, duration: 1.2 }, 2.4)
     .to('.toggle .knob', { top: '52%', duration: 0.8, ease: 'power2.inOut' }, 3.0)
     .to('.room', { xPercent: -25, duration: 2, ease: 'power1.inOut' }, 4.2)

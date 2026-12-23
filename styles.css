@@ -140,3 +140,5 @@ body { background: var(--bg); color: var(--fg); }
 .rotary, .keypad span { box-shadow: 0 4px 10px rgba(60, 50, 35, 0.12); }
 .story .stage, .story .room { backface-visibility: hidden; }
 .w3::before { display: none; }
+
+.room { transform-origin: 50% 50%; }
