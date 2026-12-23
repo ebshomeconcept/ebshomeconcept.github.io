@@ -1,7 +1,7 @@
 const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Load GSAP, ScrollTrigger and Lenis in order, from a backup CDN if one is blocked
 const loadScript = src => new Promise((resolve, reject) => {
   const s = document.createElement('script');
   s.src = src; s.onload = resolve; s.onerror = reject;
@@ -22,18 +22,29 @@ async function boot() {
   if (typeof Lenis === 'undefined' && !reduce) await tryLoad(
     'https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js',
     'https://unpkg.com/lenis@1.1.18/dist/lenis.min.js');
-  initStory();
+  initClickable();
+  initMaster();
 }
 
-function initStory() {
-  const story = $('.story');
+// Finish selector: updates the live plate preview
+function initClickable() {
+  $$('.finishes button').forEach(b => b.addEventListener('click', () => {
+    $$('.finishes button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelector('.preview-plate').style.setProperty('--finish', b.dataset.finish);
+  }));
+  $$('.finishes button')[0].classList.add('on');
+  // Keypad scenes can be tapped
+  $$('.kbtn').forEach(b => b.addEventListener('click', () => b.classList.toggle('lit')));
+}
+
+function initMaster() {
+  const master = $('.master');
   if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || reduce) {
-    story.classList.add('static');
+    master.classList.add('static');
     return;
   }
   gsap.registerPlugin(ScrollTrigger);
 
-  // Smooth, draggy scrolling when Lenis is available
   if (typeof Lenis !== 'undefined') {
     const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
     lenis.on('scroll', ScrollTrigger.update);
@@ -41,22 +52,31 @@ function initStory() {
     gsap.ticker.lagSmoothing(0);
   }
 
-  // One scrubbed timeline drives the whole story:
-  // door opens -> camera enters the foyer -> toggle flips -> pans to keypad -> dimmer turns -> finale
+  // Beat 1 (0-10%): closed door. Beat 2 (10-25%): lever turns, door swings, camera steps through.
+  // Beat 3 (25-85%): camera pans wall to wall; toggle, keypad and dimmer respond.
+  // Beat 4 (85-100%): pull back to the finale.
   const tl = gsap.timeline({
-    scrollTrigger: { trigger: '.story', start: 'top top', end: 'bottom bottom', scrub: true }
+    scrollTrigger: { trigger: '.master', start: 'top top', end: 'bottom bottom', scrub: true }
   });
-  tl.to('.intro', { opacity: 0, duration: 0.8 }, 0)
-    .to('.cue', { opacity: 0, duration: 0.4 }, 0)
-    .fromTo('.room', { scale: 1.35 }, { scale: 1, duration: 3.6, ease: 'power1.out' }, 0.4)
-    .to('.door', { rotateY: -80, duration: 2.6, ease: 'power2.inOut' }, 0.4)
-    .to('.door', { opacity: 0, duration: 0.6 }, 3.0)
-    .to('.foyer-glow', { opacity: 1, duration: 1.2 }, 2.4)
-    .to('.toggle .knob', { top: '52%', duration: 0.8, ease: 'power2.inOut' }, 3.0)
-    .to('.room', { xPercent: -25, duration: 2, ease: 'power1.inOut' }, 4.2)
-    .to('.room', { xPercent: -50, duration: 2, ease: 'power1.inOut' }, 7.0)
-    .to('.knob-rotary', { rotation: 270, duration: 2, ease: 'power1.inOut' }, 9.2)
-    .to('.room', { xPercent: -75, duration: 2, ease: 'power1.inOut' }, 11.4);
+  tl.to('.intro', { opacity: 0, duration: 0.8 }, 0.4)
+    .to('.cue', { opacity: 0, duration: 0.4 }, 0.6)
+    .to('.lever', { rotation: -22, duration: 1, ease: 'power2.inOut' }, 1.0)
+    .to('.door', { rotateY: -80, duration: 2.4, ease: 'power2.inOut' }, 1.2)
+    .to('.door', { opacity: 0, duration: 0.6 }, 3.2)
+    .fromTo('.room', { scale: 1.35 }, { scale: 1, duration: 3.2, ease: 'power1.out' }, 1.0)
+    .to('.foyer-glow', { opacity: 1, duration: 1.2 }, 3.0)
+    // Stop 1: toggle flips up with a detent, glow stays
+    .to('.toggle .knob', { top: '52%', duration: 0.8, ease: 'power2.inOut' }, 4.4)
+    // Stop 2: pan to keypad, scenes light up one by one
+    .to('.room', { xPercent: -25, duration: 1.8, ease: 'power1.inOut' }, 5.4)
+    .to('.kbtn', { opacity: 1, stagger: 0.35, duration: 0.4 }, 7.0)
+    // Stop 3: pan to dimmer, dial turns 0 to 240 degrees, halo brightens 10% to 100%
+    .to('.room', { xPercent: -50, duration: 1.8, ease: 'power1.inOut' }, 8.6)
+    .to('.knob-rotary', { rotation: 240, duration: 1.8, ease: 'power1.inOut' }, 10.4)
+    .to('.halo', { opacity: 1, duration: 1.8, ease: 'power1.inOut' }, 10.4)
+    // Beat 4: pan to finale and pull back
+    .to('.room', { xPercent: -75, duration: 1.8, ease: 'power1.inOut' }, 12.2)
+    .to('.room', { scale: 0.92, duration: 1.6, ease: 'power1.inOut' }, 14.0);
 }
 
 boot();

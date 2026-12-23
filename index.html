@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EBS Home Concept | Designer Switches and Accessories</title>
   <meta name="description" content="EBS Home Concept: designer switches and electrical accessories. Sister company of Nichi Electric, Sri Hartamas, Kuala Lumpur.">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <header class="site-header">
@@ -20,37 +20,46 @@
     <a href="#contact">Contact</a>
   </nav>
 
-  <section id="top" class="story" aria-label="Walk through a home">
-    <div class="stage">
+  <section id="top" class="master" aria-label="Walk through a home">
+    <div class="pin">
       <div class="room">
         <div class="wall w1">
           <div class="foyer-glow"></div>
           <div class="fixture">
-            <div class="plate"><div class="toggle"><span class="knob"></span></div></div>
+            <div class="plate"><div class="toggle" role="switch" aria-checked="false" tabindex="0" aria-label="Brushed brass toggle"><span class="knob"></span></div></div>
             <p class="label">Foyer &middot; Brushed brass toggle</p>
+            <p class="spec">Solid brushed brass &middot; 1&ndash;4 gang &middot; 20A / 10AX</p>
           </div>
         </div>
         <div class="wall w2">
           <div class="fixture">
-            <div class="plate keypad"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-            <p class="label">Living area &middot; Scene keypad</p>
+            <div class="plate keypad">
+              <button class="kbtn" type="button">Welcome</button>
+              <button class="kbtn" type="button">Dine</button>
+              <button class="kbtn" type="button">Lounge</button>
+              <button class="kbtn" type="button">All off</button>
+            </div>
+            <p class="label">Living area &middot; Engraved smart keypad</p>
+            <p class="spec">Laser-engraved scenes &middot; DALI / KNX / dry contact</p>
           </div>
         </div>
         <div class="wall w3">
           <div class="fixture">
-            <div class="plate"><div class="rotary"><span class="knob-rotary"></span></div></div>
+            <div class="plate dimmer"><div class="rotary-wrap"><div class="halo"></div><div class="rotary"><span class="knob-rotary"></span></div></div></div>
             <p class="label">Kitchen &middot; Knurled rotary dimmer</p>
+            <p class="spec">Trailing-edge phase cut / 0&ndash;10V &middot; flicker-free</p>
           </div>
         </div>
         <div class="wall w4">
           <div class="finale">
             <p class="tag">Finish</p>
             <h2>Make it yours</h2>
-            <div class="finishes">
-              <span style="--c:#b08d57">Brushed brass</span>
-              <span style="--c:#1b1a18">Matte black</span>
-              <span style="--c:#b9bcc0">Polished chrome</span>
-              <span style="--c:#6b4a2b">Warm oak</span>
+            <div class="preview"><div class="preview-plate"></div></div>
+            <div class="finishes" role="group" aria-label="Finish">
+              <button type="button" data-finish="#c9a46a">Brushed Brass</button>
+              <button type="button" data-finish="#4a3b2c">Anodized Bronze</button>
+              <button type="button" data-finish="#161514">Matte Obsidian</button>
+              <button type="button" data-finish="#f4f2ee">Architectural White</button>
             </div>
             <p class="story-text">Choose a finish and we will help you plan switches for every room.</p>
             <div class="btn-row">
@@ -59,12 +68,12 @@
           </div>
         </div>
       </div>
-      <div class="door" aria-hidden="true"><span class="handle"></span></div>
+      <div class="door" aria-hidden="true"><span class="lever"></span></div>
       <div class="intro">
         <p class="eyebrow">EBS Home Concept Sdn Bhd</p>
         <h1>Designer switches and accessories</h1>
       </div>
-      <p class="cue">Scroll to enter</p>
+      <p class="cue">Scroll to enter &darr;</p>
     </div>
   </section>
 
