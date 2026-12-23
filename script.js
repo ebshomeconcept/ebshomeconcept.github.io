@@ -45,7 +45,9 @@ function initMaster() {
   }
   gsap.registerPlugin(ScrollTrigger);
 
-  if (typeof Lenis !== 'undefined') {
+  // Add ?nolenis to the address to test the story with the browser's own scrolling
+  const noLenis = /[?&]nolenis\b/.test(location.search);
+  if (typeof Lenis !== 'undefined' && !noLenis) {
     const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
