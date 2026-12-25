@@ -83,3 +83,7 @@ a { color: inherit; }
 .contact input:focus, .contact select:focus, .contact textarea:focus { outline: 2px solid var(--a); outline-offset: 1px; }
 .two-input { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 @media (max-width: 860px) { .contact-layout, .two-input { grid-template-columns: 1fr; gap: 2.4rem; } }
+
+/* Series cards */
+.series-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; margin-bottom: 1rem; }
+.series-card .btn { margin-top: 1rem; font-size: 0.8rem; }
