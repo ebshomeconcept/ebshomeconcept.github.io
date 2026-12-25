@@ -12,7 +12,8 @@ a { color: inherit; }
 
 /* Header: solid, no blur (blur is costly while scrolling) */
 .site-header { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 6vw; background: var(--bg); border-bottom: 1px solid var(--line); }
-.brand { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.35rem; text-decoration: none; letter-spacing: 0.02em; }
+.brand { display: flex; align-items: center; text-decoration: none; }
+.brand img { display: block; height: 44px; width: auto; }
 .site-header nav a { font-size: 0.85rem; color: var(--mut); text-decoration: none; }
 .site-header nav a:hover { color: var(--a); }
 
@@ -68,6 +69,7 @@ a { color: inherit; }
   .side a { padding-left: 0; border-left: 0; }
   .spec-card { left: 4vw; right: 4vw; max-width: none; bottom: 9vh; }
   .site-header { padding: 0.8rem 5vw; }
+  .brand img { height: 36px; }
 }
 @media (prefers-reduced-motion: reduce) { .cue { animation: none; } }
 
