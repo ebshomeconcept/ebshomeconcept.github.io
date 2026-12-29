@@ -30,18 +30,7 @@ async function boot() {
   if (!reduce && !noLenis) await tryLoad(
     'https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js',
     'https://unpkg.com/lenis@1.1.18/dist/lenis.min.js');
-  initFinish();
   initStory();
-}
-
-// Finish selector: sets the live preview colour
-function initFinish() {
-  const btns = $$('[data-finish]');
-  btns.forEach(b => b.addEventListener('click', () => {
-    btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    $$('.finish-preview').forEach(p => p.style.setProperty('--finish', b.dataset.finish));
-  }));
-  if (btns[0]) btns[0].click();
 }
 
 // Stage: doors open (0-35), camera steps through (35-60), zoom to the switch (60-100)
