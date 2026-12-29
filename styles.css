@@ -87,3 +87,8 @@ a { color: inherit; }
 /* Series cards */
 .series-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; margin-bottom: 1rem; }
 .series-card .btn { margin-top: 1rem; font-size: 0.8rem; }
+
+.range-group { margin-top: 3rem; }
+.range-group:first-of-type { margin-top: 2rem; }
+.range-group h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: clamp(1.5rem, 2.6vw, 2rem); margin: 0; }
+
